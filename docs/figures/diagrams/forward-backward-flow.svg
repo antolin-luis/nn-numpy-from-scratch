@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" font-size="15">
+  <defs>
+    <marker id="arrow-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-bwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-seed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .fwd{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#2563eb;font-weight:700}
+      .bwd{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#ea580c;font-weight:700}
+      .lboxf{fill:#eff4ff;stroke:#2563eb;stroke-width:2}
+      .lboxb{fill:#fff2e9;stroke:#ea580c;stroke-width:2}
+      .edge-fwd{fill:none;stroke:#2563eb;stroke-width:2.5;marker-end:url(#arrow-fwd)}
+      .edge-bwd{fill:none;stroke:#ea580c;stroke-width:2.5;marker-end:url(#arrow-bwd)}
+      .edge-seed{fill:none;stroke:#6b7280;stroke-width:1.8;marker-end:url(#arrow-seed)}
+    </style>
+  </defs>
+
+  <!-- ===== forward row ===== -->
+  <text x="20" y="40" class="fwd" font-size="15">FORWARD — data, left → right</text>
+  <text x="40" y="92" text-anchor="middle" class="var" font-size="18">x</text>
+  <line x1="56" y1="86" x2="116" y2="86" class="edge-fwd"/>
+  <rect x="118" y="62" width="56" height="48" rx="8" class="lboxf"/>
+  <text x="146" y="92" text-anchor="middle" class="var">f₁</text>
+  <line x1="174" y1="86" x2="234" y2="86" class="edge-fwd"/>
+  <text x="204" y="76" text-anchor="middle" class="var" font-size="13">a₁</text>
+  <rect x="236" y="62" width="56" height="48" rx="8" class="lboxf"/>
+  <text x="264" y="92" text-anchor="middle" class="var">f₂</text>
+  <line x1="292" y1="86" x2="352" y2="86" class="edge-fwd"/>
+  <text x="322" y="76" text-anchor="middle" class="var" font-size="13">a₂</text>
+  <text x="392" y="92" text-anchor="middle" class="muted" font-size="20">⋯</text>
+  <line x1="414" y1="86" x2="474" y2="86" class="edge-fwd"/>
+  <text x="498" y="92" text-anchor="middle" class="var" font-size="18">ŷ</text>
+  <line x1="516" y1="86" x2="576" y2="86" class="edge-fwd"/>
+  <rect x="578" y="62" width="56" height="48" rx="8" class="lboxf"/>
+  <text x="606" y="92" text-anchor="middle" class="var">L</text>
+
+  <!-- seed -->
+  <line x1="606" y1="110" x2="606" y2="186" class="edge-seed"/>
+  <text x="618" y="152" class="muted" font-size="13">seed:  ∂L/∂ŷ</text>
+
+  <!-- ===== backward row ===== -->
+  <text x="20" y="232" class="bwd" font-size="15">BACKWARD — gradient, right → left</text>
+  <text x="40" y="284" text-anchor="middle" class="var" font-size="13">∂L/∂x</text>
+  <line x1="116" y1="278" x2="74" y2="278" class="edge-bwd"/>
+  <rect x="118" y="254" width="56" height="48" rx="8" class="lboxb"/>
+  <text x="146" y="284" text-anchor="middle" class="var">f₁</text>
+  <line x1="234" y1="278" x2="176" y2="278" class="edge-bwd"/>
+  <text x="205" y="268" text-anchor="middle" class="var" font-size="12">∂L/∂a₁</text>
+  <rect x="236" y="254" width="56" height="48" rx="8" class="lboxb"/>
+  <text x="264" y="284" text-anchor="middle" class="var">f₂</text>
+  <line x1="352" y1="278" x2="294" y2="278" class="edge-bwd"/>
+  <text x="392" y="284" text-anchor="middle" class="muted" font-size="20">⋯</text>
+  <line x1="474" y1="278" x2="414" y2="278" class="edge-bwd"/>
+  <text x="540" y="284" text-anchor="middle" class="var" font-size="13">∂L/∂ŷ</text>
+  <line x1="600" y1="278" x2="578" y2="278" class="edge-bwd"/>
+</svg>

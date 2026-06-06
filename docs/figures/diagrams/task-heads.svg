@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" font-size="15">
+  <defs>
+    <marker id="arrow-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .lbl{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .box{fill:#f8fafc;stroke:#1f2933;stroke-width:2}
+      .dash{fill:#f8fafc;stroke:#6b7280;stroke-width:1.8;stroke-dasharray:5 4}
+      .edge{fill:none;stroke:#2563eb;stroke-width:2.5;marker-end:url(#arrow-fwd)}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="title" font-size="17">Two output heads for two kinds of task</text>
+
+  <!-- regression row -->
+  <text x="30" y="92" class="muted" font-size="13">Regression</text>
+  <text x="40" y="118" text-anchor="middle" class="muted" font-size="20">⋯</text>
+  <line x1="58" y1="112" x2="108" y2="112" class="edge"/>
+  <rect x="110" y="88" width="88" height="48" rx="8" class="box"/>
+  <text x="154" y="118" text-anchor="middle" class="lbl">Dense</text>
+  <line x1="198" y1="112" x2="248" y2="112" class="edge"/>
+  <rect x="250" y="88" width="96" height="48" rx="8" class="box"/>
+  <text x="298" y="118" text-anchor="middle" class="lbl">Linear</text>
+  <line x1="346" y1="112" x2="396" y2="112" class="edge"/>
+  <text x="416" y="118" text-anchor="middle" class="var" font-size="18">ŷ</text>
+  <text x="450" y="117" class="muted" font-size="13">any real number  ·  MSE loss</text>
+
+  <!-- classification row -->
+  <text x="30" y="186" class="muted" font-size="13">Classification</text>
+  <text x="40" y="212" text-anchor="middle" class="muted" font-size="20">⋯</text>
+  <line x1="58" y1="206" x2="108" y2="206" class="edge"/>
+  <rect x="110" y="182" width="88" height="48" rx="8" class="box"/>
+  <text x="154" y="212" text-anchor="middle" class="lbl">Dense</text>
+  <line x1="198" y1="206" x2="248" y2="206" class="edge"/>
+  <rect x="250" y="182" width="96" height="48" rx="8" class="dash"/>
+  <text x="298" y="212" text-anchor="middle" class="muted">Softmax</text>
+  <line x1="346" y1="206" x2="396" y2="206" class="edge"/>
+  <text x="416" y="212" text-anchor="middle" class="var" font-size="18">ŷ</text>
+  <text x="450" y="205" class="muted" font-size="13">probabilities  ·  Cross-Entropy</text>
+  <text x="250" y="252" class="muted" font-size="12">Softmax is fused into the loss — feed it raw logits</text>
+</svg>

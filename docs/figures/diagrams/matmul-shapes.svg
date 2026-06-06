@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-size="15">
+  <defs>
+    <marker id="arrow-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .lbl{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .op{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280;font-size:22px}
+      .box{fill:#f8fafc;stroke:#1f2933;stroke-width:2}
+      .boxw{fill:#eff4ff;stroke:#2563eb;stroke-width:2}
+      .edge-fwd{fill:none;stroke:#2563eb;stroke-width:2.5;marker-end:url(#arrow-fwd)}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="title" font-size="17">Shapes of one Dense layer: Z = X·W + b</text>
+
+  <!-- X -->
+  <rect x="40" y="70" width="86" height="56" rx="8" class="box"/>
+  <text x="83" y="94" text-anchor="middle" class="var" font-size="17">X</text>
+  <text x="83" y="116" text-anchor="middle" class="muted" font-size="13">(N, n)</text>
+  <text x="83" y="150" text-anchor="middle" class="muted" font-size="12">batch × in</text>
+  <text x="146" y="106" text-anchor="middle" class="op">×</text>
+
+  <!-- W -->
+  <rect x="170" y="70" width="86" height="56" rx="8" class="boxw"/>
+  <text x="213" y="94" text-anchor="middle" class="var" font-size="17">W</text>
+  <text x="213" y="116" text-anchor="middle" class="muted" font-size="13">(n, m)</text>
+  <text x="213" y="150" text-anchor="middle" class="muted" font-size="12">in × out</text>
+  <text x="276" y="106" text-anchor="middle" class="op">+</text>
+
+  <!-- b -->
+  <rect x="300" y="70" width="78" height="56" rx="8" class="boxw"/>
+  <text x="339" y="94" text-anchor="middle" class="var" font-size="17">b</text>
+  <text x="339" y="116" text-anchor="middle" class="muted" font-size="13">(m,)</text>
+  <text x="339" y="150" text-anchor="middle" class="muted" font-size="12">out</text>
+  <text x="398" y="106" text-anchor="middle" class="op">=</text>
+
+  <!-- Z -->
+  <rect x="420" y="70" width="86" height="56" rx="8" class="box"/>
+  <text x="463" y="94" text-anchor="middle" class="var" font-size="17">Z</text>
+  <text x="463" y="116" text-anchor="middle" class="muted" font-size="13">(N, m)</text>
+  <text x="463" y="150" text-anchor="middle" class="muted" font-size="12">pre-activation</text>
+
+  <!-- f -> A -->
+  <line x1="508" y1="98" x2="566" y2="98" class="edge-fwd"/>
+  <text x="537" y="88" text-anchor="middle" class="var" font-size="13">f</text>
+  <rect x="568" y="70" width="100" height="56" rx="8" class="box"/>
+  <text x="618" y="94" text-anchor="middle" class="var" font-size="17">A</text>
+  <text x="618" y="116" text-anchor="middle" class="muted" font-size="13">(N, m)</text>
+  <text x="618" y="150" text-anchor="middle" class="muted" font-size="12">output</text>
+
+  <!-- index formula -->
+  <text x="40" y="200" class="var" font-size="15">Zᵢⱼ = Σₖ Xᵢₖ Wₖⱼ + bⱼ</text>
+  <text x="280" y="200" class="muted" font-size="13">(sample i, output neuron j)</text>
+</svg>

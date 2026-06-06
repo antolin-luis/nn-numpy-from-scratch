@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 350" font-size="15">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+    </marker>
+    <style>
+      .lbl{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933}
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .box{fill:#f8fafc;stroke:#1f2933;stroke-width:2}
+      .node{fill:#e5e7eb;stroke:#1f2933;stroke-width:2}
+      .edge{fill:none;stroke:#1f2933;stroke-width:2;marker-end:url(#arrow)}
+      .thin{fill:none;stroke:#6b7280;stroke-width:1.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="title" font-size="17">A single neuron</text>
+
+  <!-- inputs -->
+  <circle cx="70" cy="90"  r="20" class="node"/>
+  <circle cx="70" cy="150" r="20" class="node"/>
+  <circle cx="70" cy="240" r="20" class="node"/>
+  <text x="70" y="95"  text-anchor="middle" class="var">x₁</text>
+  <text x="70" y="155" text-anchor="middle" class="var">x₂</text>
+  <text x="70" y="200" text-anchor="middle" class="muted" font-size="20">⋮</text>
+  <text x="70" y="245" text-anchor="middle" class="var">xₙ</text>
+
+  <!-- weighted edges into the summation node -->
+  <line x1="92" y1="90"  x2="278" y2="158" class="edge"/>
+  <line x1="92" y1="150" x2="278" y2="165" class="edge"/>
+  <line x1="92" y1="240" x2="278" y2="180" class="edge"/>
+  <text x="170" y="108" class="var" fill="#2563eb">w₁</text>
+  <text x="180" y="150" class="var" fill="#2563eb">w₂</text>
+  <text x="170" y="222" class="var" fill="#2563eb">wₙ</text>
+
+  <!-- bias -->
+  <circle cx="180" cy="285" r="16" class="node"/>
+  <text x="180" y="290" text-anchor="middle" class="var">b</text>
+  <line x1="194" y1="278" x2="288" y2="188" class="thin"/>
+  <text x="206" y="270" class="muted" font-size="12">bias (always-on)</text>
+
+  <!-- summation node -->
+  <circle cx="305" cy="170" r="28" fill="#f8fafc" stroke="#1f2933" stroke-width="2"/>
+  <text x="305" y="178" text-anchor="middle" class="lbl" font-size="22">Σ</text>
+  <text x="305" y="222" text-anchor="middle" class="muted" font-size="12">pre-activation</text>
+
+  <!-- Σ -> z label -> activation -->
+  <line x1="333" y1="170" x2="392" y2="170" class="edge"/>
+  <text x="362" y="160" text-anchor="middle" class="var">z</text>
+  <rect x="394" y="142" width="78" height="56" rx="8" class="box"/>
+  <text x="433" y="178" text-anchor="middle" class="var" font-size="20">f</text>
+  <text x="433" y="220" text-anchor="middle" class="muted" font-size="12">activation</text>
+
+  <!-- activation -> output -->
+  <line x1="472" y1="170" x2="528" y2="170" class="edge"/>
+  <text x="565" y="176" text-anchor="middle" class="var" font-size="17">a = f(z)</text>
+
+  <!-- formula caption -->
+  <text x="20" y="338" class="var" font-size="14">z = w₁x₁ + w₂x₂ + ⋯ + wₙxₙ + b</text>
+</svg>

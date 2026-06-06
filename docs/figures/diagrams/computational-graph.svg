@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" font-size="15">
+  <defs>
+    <marker id="arrow-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b7280"/>
+    </marker>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .op{fill:#f8fafc;stroke:#1f2933;stroke-width:2}
+      .param{fill:#e5e7eb;stroke:#6b7280;stroke-width:1.5}
+      .edge-fwd{fill:none;stroke:#2563eb;stroke-width:2.5;marker-end:url(#arrow-fwd)}
+      .edge-p{fill:none;stroke:#6b7280;stroke-width:1.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="title" font-size="17">The forward pass as a computational graph</text>
+
+  <!-- params W (top) b (bottom) -->
+  <rect x="150" y="60" width="44" height="34" rx="6" class="param"/>
+  <text x="172" y="83" text-anchor="middle" class="var">W</text>
+  <rect x="150" y="186" width="44" height="34" rx="6" class="param"/>
+  <text x="172" y="209" text-anchor="middle" class="var">b</text>
+  <text x="470" y="62" text-anchor="middle" class="muted" font-size="12">W, b feed in as graph inputs</text>
+
+  <!-- X -->
+  <text x="40" y="145" text-anchor="middle" class="var" font-size="20">X</text>
+  <line x1="58" y1="140" x2="148" y2="140" class="edge-fwd"/>
+
+  <!-- matmul/affine op -->
+  <circle cx="180" cy="140" r="26" class="op"/>
+  <text x="180" y="147" text-anchor="middle" class="var" font-size="18">·</text>
+  <line x1="172" y1="92"  x2="178" y2="116" class="edge-p"/>
+  <line x1="172" y1="188" x2="178" y2="164" class="edge-p"/>
+
+  <!-- -> Z -->
+  <line x1="206" y1="140" x2="266" y2="140" class="edge-fwd"/>
+  <text x="236" y="130" text-anchor="middle" class="var">Z</text>
+
+  <!-- activation f -->
+  <rect x="268" y="116" width="50" height="48" rx="8" class="op"/>
+  <text x="293" y="147" text-anchor="middle" class="var" font-size="18">f</text>
+
+  <!-- -> A -->
+  <line x1="318" y1="140" x2="378" y2="140" class="edge-fwd"/>
+  <text x="348" y="130" text-anchor="middle" class="var">A</text>
+
+  <!-- dots (more layers) -->
+  <text x="418" y="146" text-anchor="middle" class="muted" font-size="20">⋯</text>
+  <line x1="440" y1="140" x2="500" y2="140" class="edge-fwd"/>
+
+  <!-- yhat -->
+  <text x="525" y="146" text-anchor="middle" class="var" font-size="20">ŷ</text>
+  <line x1="545" y1="140" x2="605" y2="140" class="edge-fwd"/>
+
+  <!-- loss -->
+  <rect x="607" y="114" width="78" height="52" rx="8" class="op"/>
+  <text x="646" y="146" text-anchor="middle" class="var" font-size="18">L</text>
+  <text x="646" y="190" text-anchor="middle" class="muted" font-size="12">loss</text>
+</svg>

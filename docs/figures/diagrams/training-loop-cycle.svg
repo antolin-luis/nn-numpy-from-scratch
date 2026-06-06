@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" font-size="15">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .lbl{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .box{fill:#eff4ff;stroke:#2563eb;stroke-width:2}
+      .edge{fill:none;stroke:#2563eb;stroke-width:2.6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <text x="20" y="32" class="title" font-size="17">The training loop, one mini-batch at a time</text>
+
+  <!-- boxes -->
+  <rect x="70"  y="70"  width="180" height="64" rx="10" class="box"/>
+  <text x="160" y="98"  text-anchor="middle" class="lbl">1 · FORWARD</text>
+  <text x="160" y="120" text-anchor="middle" class="var" font-size="13">ŷ = f(x)</text>
+
+  <rect x="370" y="70"  width="180" height="64" rx="10" class="box"/>
+  <text x="460" y="98"  text-anchor="middle" class="lbl">2 · LOSS</text>
+  <text x="460" y="120" text-anchor="middle" class="var" font-size="13">L(ŷ, y)  →  seed ∂L/∂ŷ</text>
+
+  <rect x="370" y="220" width="180" height="64" rx="10" class="box"/>
+  <text x="460" y="248" text-anchor="middle" class="lbl">3 · BACKWARD</text>
+  <text x="460" y="270" text-anchor="middle" class="var" font-size="13">fill every ∂L/∂θ</text>
+
+  <rect x="70"  y="220" width="180" height="64" rx="10" class="box"/>
+  <text x="160" y="248" text-anchor="middle" class="lbl">4 · UPDATE</text>
+  <text x="160" y="270" text-anchor="middle" class="var" font-size="13">θ ← θ − lr · g</text>
+
+  <!-- clockwise arrows -->
+  <line x1="250" y1="102" x2="364" y2="102" class="edge"/>
+  <line x1="460" y1="134" x2="460" y2="214" class="edge"/>
+  <line x1="370" y1="252" x2="256" y2="252" class="edge"/>
+  <line x1="160" y1="220" x2="160" y2="140" class="edge"/>
+
+  <text x="310" y="178" text-anchor="middle" class="muted" font-size="13">repeat for</text>
+  <text x="310" y="196" text-anchor="middle" class="muted" font-size="13">every batch</text>
+</svg>

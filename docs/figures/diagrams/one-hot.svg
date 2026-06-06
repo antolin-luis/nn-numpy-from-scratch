@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 170" font-size="15">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+    </marker>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .lbl{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .box{fill:#f8fafc;stroke:#1f2933;stroke-width:2}
+      .cell{fill:#ffffff;stroke:#d6dbe1;stroke-width:1.5}
+      .hot{fill:#16a34a;stroke:#16a34a}
+      .edge{fill:none;stroke:#1f2933;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="title" font-size="17">One-hot encoding (class 3 of C = 10)</text>
+
+  <rect x="30" y="70" width="92" height="48" rx="8" class="box"/>
+  <text x="76" y="100" text-anchor="middle" class="lbl">label = 3</text>
+  <line x1="124" y1="94" x2="172" y2="94" class="edge"/>
+
+  <!-- 10 cells -->
+  <g>
+    <!-- generate manually; cell width 44, gap 4, start x=184 -->
+    <rect x="184" y="70" width="40" height="40" rx="6" class="cell"/><text x="204" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="228" y="70" width="40" height="40" rx="6" class="cell"/><text x="248" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="272" y="70" width="40" height="40" rx="6" class="cell"/><text x="292" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="316" y="70" width="40" height="40" rx="6" class="hot"/><text x="336" y="95" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+    <rect x="360" y="70" width="40" height="40" rx="6" class="cell"/><text x="380" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="404" y="70" width="40" height="40" rx="6" class="cell"/><text x="424" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="448" y="70" width="40" height="40" rx="6" class="cell"/><text x="468" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="492" y="70" width="40" height="40" rx="6" class="cell"/><text x="512" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="536" y="70" width="40" height="40" rx="6" class="cell"/><text x="556" y="95" text-anchor="middle" class="lbl">0</text>
+    <rect x="580" y="70" width="40" height="40" rx="6" class="cell"/><text x="600" y="95" text-anchor="middle" class="lbl">0</text>
+  </g>
+
+  <!-- index pointer -->
+  <text x="336" y="135" text-anchor="middle" class="muted" font-size="12">▲ index 3</text>
+  <text x="184" y="150" class="muted" font-size="13">a length-C vector: 1 at the true class, 0 everywhere else</text>
+</svg>

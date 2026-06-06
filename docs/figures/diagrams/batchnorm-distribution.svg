@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1f2933"/>
+    </marker>
+    <style>
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .lbl{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .edge{fill:none;stroke:#1f2933;stroke-width:2;marker-end:url(#arrow)}
+      .b1{fill:#93b4f5}.b2{fill:#2563eb}.b3{fill:#16a34a}
+      .axis{stroke:#6b7280;stroke-width:1.5}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="title" font-size="17">BatchNorm: normalize, then rescale</text>
+
+  <!-- panel 1: before (skewed, off-center) -->
+  <g transform="translate(40,70)">
+    <line x1="0" y1="120" x2="170" y2="120" class="axis"/>
+    <rect class="b1" x="80" y="92"  width="16" height="28"/>
+    <rect class="b1" x="98" y="64"  width="16" height="56"/>
+    <rect class="b1" x="116" y="40" width="16" height="80"/>
+    <rect class="b1" x="134" y="76" width="16" height="44"/>
+    <rect class="b1" x="152" y="100" width="16" height="20"/>
+    <text x="85" y="148" class="muted">before BN</text>
+    <text x="85" y="166" class="muted" font-size="12">arbitrary mean &amp; spread</text>
+  </g>
+
+  <!-- arrow normalize -->
+  <line x1="250" y1="150" x2="320" y2="150" class="edge"/>
+  <text x="285" y="138" text-anchor="middle" class="muted" font-size="12">− μ, ÷ σ</text>
+
+  <!-- panel 2: after norm (centered unit) -->
+  <g transform="translate(322,70)">
+    <line x1="0" y1="120" x2="170" y2="120" class="axis"/>
+    <rect class="b2" x="44" y="96"  width="16" height="24"/>
+    <rect class="b2" x="62" y="66"  width="16" height="54"/>
+    <rect class="b2" x="80" y="44"  width="16" height="76"/>
+    <rect class="b2" x="98" y="66"  width="16" height="54"/>
+    <rect class="b2" x="116" y="96" width="16" height="24"/>
+    <text x="44" y="148" class="muted">after normalize</text>
+    <text x="44" y="166" class="muted" font-size="12">centered 0, unit spread</text>
+  </g>
+
+  <!-- arrow rescale -->
+  <line x1="530" y1="150" x2="600" y2="150" class="edge"/>
+  <text x="565" y="138" text-anchor="middle" class="muted" font-size="12">· γ, + β</text>
+
+  <!-- panel 3: after BN (learnable) -->
+  <g transform="translate(602,70)">
+    <line x1="0" y1="120" x2="160" y2="120" class="axis"/>
+    <rect class="b3" x="58" y="86"  width="16" height="34"/>
+    <rect class="b3" x="76" y="52"  width="16" height="68"/>
+    <rect class="b3" x="94" y="34"  width="16" height="86"/>
+    <rect class="b3" x="112" y="60" width="16" height="60"/>
+    <rect class="b3" x="130" y="92" width="16" height="28"/>
+    <text x="40" y="148" class="muted">after BN</text>
+    <text x="20" y="166" class="muted" font-size="12">learnable mean/spread</text>
+  </g>
+</svg>

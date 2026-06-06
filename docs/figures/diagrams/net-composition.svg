@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" font-size="15">
+  <defs>
+    <marker id="arrow-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .box{fill:#f8fafc;stroke:#1f2933;stroke-width:2}
+      .act{fill:#e5e7eb;stroke:#1f2933;stroke-width:2}
+      .edge-fwd{fill:none;stroke:#2563eb;stroke-width:2.5;marker-end:url(#arrow-fwd)}
+    </style>
+  </defs>
+
+  <text x="20" y="30" class="title" font-size="17">A network is layers composed in sequence</text>
+
+  <!-- layer group labels -->
+  <text x="200" y="64" text-anchor="middle" class="muted" font-size="13">Layer 1</text>
+  <line x1="120" y1="72" x2="280" y2="72" stroke="#d6dbe1" stroke-width="1.5"/>
+  <text x="540" y="64" text-anchor="middle" class="muted" font-size="13">Layer 2</text>
+  <line x1="460" y1="72" x2="620" y2="72" stroke="#d6dbe1" stroke-width="1.5"/>
+
+  <!-- x -->
+  <text x="40" y="128" text-anchor="middle" class="var" font-size="20">x</text>
+  <line x1="58" y1="122" x2="118" y2="122" class="edge-fwd"/>
+
+  <!-- L1 affine -->
+  <rect x="120" y="96" width="86" height="52" rx="8" class="box"/>
+  <text x="163" y="127" text-anchor="middle" class="var">W₁, b₁</text>
+  <line x1="206" y1="122" x2="246" y2="122" class="edge-fwd"/>
+  <!-- L1 act -->
+  <rect x="248" y="96" width="50" height="52" rx="8" class="act"/>
+  <text x="273" y="129" text-anchor="middle" class="var" font-size="18">f</text>
+  <line x1="298" y1="122" x2="356" y2="122" class="edge-fwd"/>
+  <text x="328" y="112" text-anchor="middle" class="var">a₁</text>
+
+  <!-- L2 affine -->
+  <rect x="460" y="96" width="86" height="52" rx="8" class="box"/>
+  <text x="503" y="127" text-anchor="middle" class="var">W₂, b₂</text>
+  <line x1="546" y1="122" x2="586" y2="122" class="edge-fwd"/>
+  <!-- L2 act -->
+  <rect x="588" y="96" width="50" height="52" rx="8" class="act"/>
+  <text x="613" y="129" text-anchor="middle" class="var" font-size="18">f</text>
+  <line x1="638" y1="122" x2="700" y2="122" class="edge-fwd"/>
+
+  <!-- a1 -> L2 connector (dots between layers) -->
+  <text x="408" y="128" text-anchor="middle" class="muted" font-size="20">⋯</text>
+
+  <!-- output -->
+  <text x="730" y="128" text-anchor="middle" class="var" font-size="20">ŷ</text>
+
+  <!-- caption -->
+  <text x="120" y="190" class="muted" font-size="13">each box is an affine map; each "f" is a non-linear activation</text>
+  <text x="120" y="208" class="muted" font-size="13">— stacking them lets the network bend.</text>
+</svg>

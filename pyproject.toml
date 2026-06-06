@@ -1,0 +1,14 @@
+
+[project]
+name = "neural-networks-numpy"
+version = "0.1.0"
+description = "Neural networks built from scratch with NumPy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.10.9",
+    "pytest>=9.0.3",
+]

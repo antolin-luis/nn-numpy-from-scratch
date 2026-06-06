@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" font-size="16">
+  <defs>
+    <style>
+      .var{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-style:italic}
+      .muted{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#6b7280}
+      .title{font-family:'Inter','Helvetica Neue',Arial,sans-serif;fill:#1f2933;font-weight:700}
+      .box{fill:#f8fafc;stroke:#1f2933;stroke-width:2}
+      .brace{fill:none;stroke:#6b7280;stroke-width:1.5}
+    </style>
+  </defs>
+
+  <text x="20" y="34" class="title" font-size="17">One weight's gradient = a product of local derivatives</text>
+
+  <text x="40" y="100" class="var" font-size="20">∂L/∂w  =</text>
+
+  <!-- factor 1 -->
+  <rect x="150" y="74" width="96" height="48" rx="8" class="box" stroke="#2563eb"/>
+  <text x="198" y="105" text-anchor="middle" class="var" fill="#2563eb">∂L/∂a</text>
+  <text x="262" y="105" text-anchor="middle" class="var" font-size="20">·</text>
+
+  <!-- factor 2 -->
+  <rect x="280" y="74" width="96" height="48" rx="8" class="box" stroke="#7c3aed"/>
+  <text x="328" y="105" text-anchor="middle" class="var" fill="#7c3aed">∂a/∂z</text>
+  <text x="392" y="105" text-anchor="middle" class="var" font-size="20">·</text>
+
+  <!-- factor 3 -->
+  <rect x="410" y="74" width="96" height="48" rx="8" class="box" stroke="#16a34a"/>
+  <text x="458" y="105" text-anchor="middle" class="var" fill="#16a34a">∂z/∂w</text>
+
+  <!-- owner labels -->
+  <path d="M150 134 Q198 146 246 134" class="brace"/>
+  <text x="198" y="166" text-anchor="middle" class="muted" font-size="13">from the loss</text>
+  <path d="M280 134 Q328 146 376 134" class="brace"/>
+  <text x="328" y="166" text-anchor="middle" class="muted" font-size="13">from the activation</text>
+  <path d="M410 134 Q458 146 506 134" class="brace"/>
+  <text x="458" y="166" text-anchor="middle" class="muted" font-size="13">from the layer</text>
+
+  <text x="540" y="100" class="muted" font-size="13">each factor is</text>
+  <text x="540" y="118" class="muted" font-size="13">owned locally</text>
+</svg>
